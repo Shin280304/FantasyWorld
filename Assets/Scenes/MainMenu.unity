@@ -1865,6 +1865,8 @@ MonoBehaviour:
   settingsPanel: {fileID: 1000000063}
   soundLabel: {fileID: 1000000081}
   fullscreenLabel: {fileID: 1000000090}
+  mainFirstSelected: {fileID: 1000000036}
+  settingsFirstSelected: {fileID: 1000000073}
 --- !u!1 &1000000001
 GameObject:
   m_ObjectHideFlags: 0

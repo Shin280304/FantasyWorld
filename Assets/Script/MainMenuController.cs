@@ -1,5 +1,6 @@
 using TMPro;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;
 
 public class MainMenuController : MonoBehaviour
@@ -16,6 +17,10 @@ public class MainMenuController : MonoBehaviour
     // Chữ hiển thị trạng thái âm thanh và toàn màn hình trong panel cài đặt
     public TMP_Text soundLabel;
     public TMP_Text fullscreenLabel;
+
+    // Nút được chọn sẵn khi mở mỗi panel (để điều khiển bằng bàn phím / tay cầm)
+    public GameObject mainFirstSelected;
+    public GameObject settingsFirstSelected;
 
     private const string SoundKey = "SoundOn";
 
@@ -36,6 +41,7 @@ public class MainMenuController : MonoBehaviour
         if (mainPanel != null) mainPanel.SetActive(false);
         if (settingsPanel != null) settingsPanel.SetActive(true);
         RefreshLabels();
+        Select(settingsFirstSelected);
     }
 
     public void CloseSettings()
@@ -73,6 +79,13 @@ public class MainMenuController : MonoBehaviour
     {
         if (mainPanel != null) mainPanel.SetActive(true);
         if (settingsPanel != null) settingsPanel.SetActive(false);
+        Select(mainFirstSelected);
+    }
+
+    private void Select(GameObject target)
+    {
+        if (EventSystem.current != null)
+            EventSystem.current.SetSelectedGameObject(target);
     }
 
     private bool IsSoundOn()
